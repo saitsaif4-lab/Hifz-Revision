@@ -59,14 +59,14 @@ nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;min-h
 <div id="v-slips" hidden><section class="w"><h2>Words to fix</h2><p class="s" style="margin:6px 0 16px">Every word you missed or changed stays here until you recite it correctly or clear it.</p><div id="slips"></div></section></div>
 <style>
 #v-page{padding-bottom:150px}.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}.seg button{border:0;border-radius:0;padding:8px 4px}.seg [aria-pressed=true]{background:var(--lapis);color:#fff}
-#txt{padding:6px 0 10px}#txt .v{border-radius:8px}#txt .on{background:var(--wash);box-shadow:0 0 0 6px var(--wash)}
+#txt{padding:6px 0 10px}.pt+.pt{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.turn{direction:ltr;text-align:left;font:500 15px/1.4 'Readex Pro',system-ui,sans-serif;color:var(--soft)}#txt .v{border-radius:8px}#txt .on{background:var(--wash);box-shadow:0 0 0 6px var(--wash)}
 .n{font:500 14px 'Readex Pro';display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;min-height:0;padding:0 5px;border-radius:15px;border:1px solid var(--turq);color:var(--ink);background:none;vertical-align:middle;margin-inline:4px;direction:ltr}
 .word{border-radius:5px}.hid .word:not(.show){color:transparent;background:linear-gradient(var(--line),var(--line)) center 58%/calc(100% - 4px) 30% no-repeat;user-select:none}
 .word.bad,.word.miss{color:var(--coral);text-decoration:underline 3px;text-underline-offset:14px}.word.maybe{text-decoration:underline dotted 3px var(--turq);text-underline-offset:14px}.word.hint{background:light-dark(#fff0b8,#4d431b)}.tap .word{cursor:pointer}
 #dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 max(12px,env(safe-area-inset-bottom,0px));z-index:5}
 .tri{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}.tri>*{padding-inline:8px;width:100%}@media(max-width:480px){.tri button{font-size:15px}}.rec{background:var(--coral)!important;border-color:var(--coral)!important}
 #lvl{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:8px}#lvl i{display:block;height:100%;width:0;background:var(--turq)}
-#res .row{gap:8px}#res{background:var(--wash);border-radius:14px;padding:18px;margin-bottom:16px}#res h2{margin-bottom:6px}
+#res .row{gap:8px}@media(max-width:620px){#res .li{grid-template-columns:minmax(0,1fr)}}#res{background:var(--wash);border-radius:14px;padding:18px;margin-bottom:16px}#res h2{margin-bottom:6px}
 .note{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:12px}
 </style>
 <div id="v-page" hidden><section class="w" style="padding-top:18px">
@@ -74,7 +74,7 @@ nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;min-h
  <div class="row sp" style="flex-wrap:nowrap"><div><h2 id="ph"></h2><p class="s" id="pi"></p></div><span class="ar" id="pa" lang="ar" dir="rtl" style="font-size:30px;flex:none"></span></div>
  <div class="seg" id="modes"><button data-m="listen">Listen</button><button data-m="recite">Recite</button><button data-m="person">To a person</button></div>
  <p class="note" id="mn"></p><div id="res" hidden aria-live="polite"></div>
- <div id="bas" class="q" lang="ar" style="text-align:center"></div><div id="txt" class="q" lang="ar"></div>
+ <div id="txt" class="q" lang="ar"></div>
  <div class="row" id="pnav" style="margin-top:20px"></div></section>
  <div id="dock"><div class="w">
   <div id="d-listen"><div class="tri"><button class="go" id="play">Play</button><button id="hide">Hide text</button><button id="heard">Mark done</button></div><div class="tri" style="margin-top:8px"><select id="rec" aria-label="Reciter"><option value="mishary">Mishary</option><option value="maher">Maher</option></select><select id="rep" aria-label="Repeat each ayah"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 times</option><option value="5">5 times</option></select><select id="spd" aria-label="Speed"><option value="0.8">Slower</option><option value="1" selected>Normal</option><option value="1.25">Faster</option></select></div><p class="s" id="as" role="status"></p></div>
@@ -83,5 +83,5 @@ nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;min-h
  </div></div></div>
 </main>
 <footer class="w s" style="padding-block:20px 40px">Quran text: Tanzil Project, Uthmani (Hafs), <a style="color:var(--link)" href="https://tanzil.net">tanzil.net</a>. Recitations: Mishary Rashid Alafasy and Maher Al-Muaiqly, from <a style="color:var(--link)" href="https://everyayah.com">everyayah.com</a>. Listener: <a style="color:var(--link)" href="https://tilawi.ai">Tilawi</a>, running on your device, so your voice is not sent anywhere.</footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="main.js"></script>
 </body></html>
