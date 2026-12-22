@@ -20,7 +20,7 @@ input,select{font-size:16px}button:disabled{opacity:.45;cursor:default}
 .go{background:var(--lapis);color:#fff;border-color:var(--lapis);font-weight:500}.s{color:var(--soft);font-size:14px}
 .q{font-family:'Amiri Quran Local','Amiri Quran',serif;direction:rtl;font-size:clamp(26px,5.4vw,34px);line-height:2.25;text-align:justify}
 .ar{font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:22px;line-height:1.7}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.btn{text-decoration:none;display:inline-flex;align-items:center}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
 section{padding-block:26px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -34,29 +34,32 @@ nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;min-h
 <style>
 .hero{background:var(--lapis);color:#fff;padding-block:8px 28px}.hero h2{font-size:clamp(32px,7vw,46px);line-height:1.08;margin-bottom:8px}.hero .s{color:#cdd8ff}
 .hg{display:grid;gap:24px}@media(min-width:680px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end}}
-#map{display:flex;flex-wrap:wrap;gap:3px}#map i{width:12px;height:16px;border-radius:2px;border:1px solid #7f95e0}#map .g1{background:#ff8b97;border-color:#ff8b97}#map .g2{background:#4fd6ce;border-color:#4fd6ce}#map .g3{background:#fff;border-color:#fff}#map .now{outline:2px solid #ffe27a;outline-offset:1px}
+#map{display:flex;flex-wrap:wrap;gap:3px}#map i{width:12px;height:16px;border-radius:2px;border:1px solid #7f95e0;display:flex;align-items:flex-end;overflow:hidden}#map u{display:block;width:100%}#map .g1{background:#ff8b97}#map .g2{background:#4fd6ce}#map .g3{background:#fff}#map .now{outline:2px solid #ffe27a;outline-offset:1px}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:10px;color:#dfe6ff}.key b{display:inline-block;width:11px;height:14px;border-radius:2px;border:1px solid #7f95e0;margin-right:6px;vertical-align:-2px}
-#week{display:flex;gap:8px;margin-top:18px}#week span{width:36px;text-align:center;font-size:13px;color:#cdd8ff}#week b{display:block;height:36px;line-height:34px;border-radius:50%;border:1px solid #7f95e0;color:#fff;font-size:14px;font-weight:500}#week b.y{background:#4fd6ce;border-color:#4fd6ce;color:#0b1a4d}
-.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.li.done h3{color:var(--soft)}.li .ar{color:var(--link)}
+#week{display:flex;gap:8px}#week span{width:36px;text-align:center;font-size:13px;color:#cdd8ff}#week b{display:block;height:36px;line-height:34px;border-radius:50%;border:1px solid #7f95e0;color:#fff;font-size:14px;font-weight:500}#week b.y{background:#4fd6ce;border-color:#4fd6ce;color:#0b1a4d}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.li.done h3{color:var(--soft)}@media(max-width:520px){#plan .li{grid-template-columns:minmax(0,1fr)}#plan .li .row{margin-top:4px}}.li .ar{color:var(--link)}
+#jr{background:#fff;color:#1e3a9e;border:0;font-weight:700;font-size:18px;padding:13px 22px;margin-top:18px;width:100%;max-width:340px;min-height:54px}#jr+p{margin-top:8px;max-width:34em}#week{margin-top:20px}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ch label{font-size:14px;color:var(--soft)}.ch select{width:100%;display:block;margin-top:2px;color:var(--ink)}.ch .wide{grid-column:1/-1}.ch button{font-weight:500}@media(min-width:680px){.ch{grid-template-columns:2.4fr 1fr 1fr 1fr 1fr;align-items:end}.ch .wide{grid-column:auto}.ch .all{grid-column:1/-1;justify-self:start}}
 #word{background:var(--wash)}#word blockquote{margin:0;font-size:20px;line-height:1.45;max-width:36em}
-.step{display:flex;align-items:center;gap:6px}.step output{min-width:5.2em;text-align:center;font-weight:500}.step button{width:44px;padding:0;font-size:20px}
+.step{display:flex;align-items:center;gap:6px}.step output{min-width:8.4em;text-align:center;font-weight:500}.step button{width:44px;padding:0;font-size:20px}
 </style>
 <div id="v-today">
- <div class="hero"><div class="w hg"><div><h2 id="hl">Loading your pages</h2><p id="hm"></p><div id="week"></div></div>
- <div><div id="map" role="img" aria-label="Map of every page you have memorised"></div><div class="key"><span><b style="background:#fff"></b>Strong</span><span><b style="background:#4fd6ce"></b>Fair</span><span><b style="background:#ff8b97"></b>Weak</span><span><b></b>Not yet revised</span></div></div></div></div>
- <section class="w"><div class="row sp" style="margin-bottom:12px"><h2>Today's revision</h2><button id="more">Add another page</button></div><div id="plan"></div></section>
+ <div class="hero"><div class="w hg"><div><h2 id="hl">Loading your pages</h2><p id="hm"></p><button id="jr">Just recite</button><p class="s">Start from anywhere. It finds your place and follows you.</p><div id="week"></div></div>
+ <div><div id="map" role="img" aria-label="Map of the surahs you have memorised"></div><div class="key"><span><b style="background:#fff"></b>Strong</span><span><b style="background:#4fd6ce"></b>Fair</span><span><b style="background:#ff8b97"></b>Weak</span><span><b></b>Not yet revised</span></div></div></div></div>
+ <section class="w"><h2 style="margin-bottom:12px">Choose what to revise</h2><div class="ch"><label class="wide">Surah<select id="cs"></select></label><label>From ayah<select id="ca"></select></label><label>To ayah<select id="cb"></select></label><button id="cr" class="go">Recite</button><button id="cl">Listen</button><button id="cd" class="wide all">Already revised</button></div></section>
+ <section class="w" style="padding-top:6px"><div class="row sp" style="margin-bottom:12px"><h2>Suggested for today</h2><button id="more">Add more</button></div><div id="plan"></div></section>
  <section id="word"><div class="w"><blockquote id="wq"></blockquote><p class="s" id="wr" style="margin-top:8px"></p></div></section>
- <section class="w"><h2 style="margin-bottom:12px">Your pace</h2><div class="row"><div class="step"><button id="pm" aria-label="Fewer pages">−</button><output id="pc"></output><button id="pp" aria-label="More pages">+</button></div><p class="s" id="pn" style="flex:1 1 240px"></p></div><h2 style="margin:30px 0 12px">Your progress</h2><p class="s" id="sv" role="status"></p><div class="row" style="margin-top:12px"><button id="bk">Back up</button><button id="rs">Restore</button><input id="rf" type="file" accept="application/json,.json" hidden></div></section>
+ <section class="w"><h2 style="margin-bottom:12px">Your pace</h2><div class="row"><div class="step"><button id="pm" aria-label="Less each day">−</button><output id="pc"></output><button id="pp" aria-label="More each day">+</button></div><p class="s" id="pn" style="flex:1 1 240px"></p></div><h2 style="margin:30px 0 12px">Your progress</h2><p class="s" id="sv" role="status"></p><div class="row" style="margin-top:12px"><button id="bk">Back up</button><button id="rs">Restore</button><input id="rf" type="file" accept="application/json,.json" hidden></div></section>
 </div>
 <style>
 #sl details{border-top:1px solid var(--line)}#sl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;align-items:center}#sl summary::-webkit-details-marker{display:none}
-.bar{display:flex;gap:2px;height:8px;grid-column:1/-1}.bar i{flex:1;border-radius:1px;background:var(--line)}.bar .g1{background:var(--coral)}.bar .g2{background:var(--turq)}.bar .g3{background:var(--strong)}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:4px 0 18px}.pg a{border:1px solid var(--line);border-bottom:5px solid var(--line);border-radius:8px;padding:8px 10px;color:inherit;text-decoration:none;font-size:14px;line-height:1.35}.pg .g1{border-bottom-color:var(--coral)}.pg .g2{border-bottom-color:var(--turq)}.pg .g3{border-bottom-color:var(--strong)}
+.bar{display:flex;gap:2px;height:8px;grid-column:1/-1}.bar i{flex:1;border-radius:1px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%}.bar .g1{background:var(--coral)}.bar .g2{background:var(--turq)}.bar .g3{background:var(--strong)}
+.in{padding:2px 0 18px}.ay{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:8px}.ay a{height:44px;display:grid;place-items:center;border:1px solid var(--line);border-bottom:4px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-size:15px}.ay .g1{border-bottom-color:var(--coral)}.ay .g2{border-bottom-color:var(--turq)}.ay .g3{border-bottom-color:var(--strong)}
 #pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:2px 12px;padding:10px 0}#pick label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}#pick input{width:20px;height:20px;min-height:0;accent-color:#1e3a9e}
 </style>
 <div id="v-surahs" hidden><section class="w"><div class="row sp" style="margin-bottom:14px"><h2 id="st"></h2><input id="find" type="search" placeholder="Find a surah" aria-label="Find a surah"></div><div id="sl"></div>
  <details id="edit" style="margin-top:28px"><summary class="btn" style="display:inline-block">Change which surahs I know</summary><p class="s" style="margin-top:12px">Tick a surah to add it to your revision, or untick it to leave it out.</p><div id="pick"></div></details></section></div>
-<div id="v-slips" hidden><section class="w"><h2>Words to fix</h2><p class="s" style="margin:6px 0 16px">Every word you missed or changed stays here until you recite it correctly or clear it.</p><div id="slips"></div></section></div>
+<div id="v-slips" hidden><section class="w"><h2>Words to fix</h2><p class="s" style="margin:6px 0 16px">Every word you missed or changed stays here until you recite it correctly or clear it.</p><p class="s" id="sm" role="status"></p><div id="slips"></div></section></div>
 <style>
 #v-page{padding-bottom:150px}.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}.seg button{border:0;border-radius:0;padding:8px 4px}.seg [aria-pressed=true]{background:var(--lapis);color:#fff}
 #txt{padding:6px 0 10px}.pt+.pt{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.turn{direction:ltr;text-align:left;font:500 15px/1.4 'Readex Pro',system-ui,sans-serif;color:var(--soft)}#txt .v{border-radius:8px}#txt .on{background:var(--wash);box-shadow:0 0 0 6px var(--wash)}
@@ -66,22 +69,25 @@ nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;min-h
 #dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 max(12px,env(safe-area-inset-bottom,0px));z-index:5}
 .tri{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}.tri>*{padding-inline:8px;width:100%}@media(max-width:480px){.tri button{font-size:15px}}.rec{background:var(--coral)!important;border-color:var(--coral)!important}
 #lvl{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:8px}#lvl i{display:block;height:100%;width:0;background:var(--turq)}
-#res .row{gap:8px}@media(max-width:620px){#res .li{grid-template-columns:minmax(0,1fr)}}#res{background:var(--wash);border-radius:14px;padding:18px;margin-bottom:16px}#res h2{margin-bottom:6px}
+#res .row{gap:8px}.to{min-width:44px;padding:6px 10px;border-color:var(--coral)}.bas{text-align:center}#res{background:var(--wash);border-radius:14px;padding:18px;margin-block:16px}#res h2{margin-bottom:6px}
 .note{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:12px}
 </style>
 <div id="v-page" hidden><section class="w" style="padding-top:18px">
  <a href="#today" class="s" style="color:var(--link);display:inline-block;padding:8px 0">Back to today</a>
  <div class="row sp" style="flex-wrap:nowrap"><div><h2 id="ph"></h2><p class="s" id="pi"></p></div><span class="ar" id="pa" lang="ar" dir="rtl" style="font-size:30px;flex:none"></span></div>
+ <div class="row" id="rg" style="margin-top:12px;gap:8px"><label class="s" for="fa">From ayah</label><select id="fa"></select><label class="s" for="fb">to</label><select id="fb"></select><button id="dn"></button></div>
  <div class="seg" id="modes"><button data-m="listen">Listen</button><button data-m="recite">Recite</button><button data-m="person">To a person</button></div>
  <p class="note" id="mn"></p><div id="res" hidden aria-live="polite"></div>
  <div id="txt" class="q" lang="ar"></div>
- <div class="row" id="pnav" style="margin-top:20px"></div></section>
+ <button id="mo" style="margin-top:20px" hidden>Show more ayahs</button></section>
  <div id="dock"><div class="w">
-  <div id="d-listen"><div class="tri"><button class="go" id="play">Play</button><button id="hide">Hide text</button><button id="heard">Mark done</button></div><div class="tri" style="margin-top:8px"><select id="rec" aria-label="Reciter"><option value="mishary">Mishary</option><option value="maher">Maher</option></select><select id="rep" aria-label="Repeat each ayah"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 times</option><option value="5">5 times</option></select><select id="spd" aria-label="Speed"><option value="0.8">Slower</option><option value="1" selected>Normal</option><option value="1.25">Faster</option></select></div><p class="s" id="as" role="status"></p></div>
+  <div id="d-listen"><div class="tri" style="grid-template-columns:1.6fr 1fr"><button class="go" id="play">Play</button><button id="hide">Hide text</button></div><div class="tri" style="margin-top:8px"><select id="rec" aria-label="Reciter"><option value="mishary">Mishary</option><option value="maher">Maher</option></select><select id="rep" aria-label="Repeat each ayah"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 times</option><option value="5">5 times</option></select><select id="spd" aria-label="Speed"><option value="0.8">Slower</option><option value="1" selected>Normal</option><option value="1.25">Faster</option></select></div><p class="s" id="as" role="status"></p></div>
   <div id="d-recite" hidden><div id="lvl"><i></i></div><div class="row"><button class="go" id="mic">Start reciting</button><button id="hint" disabled>Hint</button><button id="alt" hidden>Use browser listener</button><span class="s" id="ms" role="status" style="flex:1 1 180px"></span></div></div>
   <div id="d-person" hidden><div class="row"><button class="go" id="fin">Finish</button><span class="s" id="fs">No mistakes marked</span></div></div>
  </div></div></div>
 </main>
+<style>#toast{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom,0px));z-index:9;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px;box-shadow:0 6px 24px #0006}#toast .row{margin-top:10px;gap:8px}#toast button{background:none;color:inherit;border-color:currentColor}#toast .go{background:var(--bg);color:var(--ink)}</style>
+<div id="toast" role="status" hidden><span id="tm"></span><div class="row" id="tg"></div></div>
 <footer class="w s" style="padding-block:20px 40px">Quran text: Tanzil Project, Uthmani (Hafs), <a style="color:var(--link)" href="https://tanzil.net">tanzil.net</a>. Recitations: Mishary Rashid Alafasy and Maher Al-Muaiqly, from <a style="color:var(--link)" href="https://everyayah.com">everyayah.com</a>. Listener: <a style="color:var(--link)" href="https://tilawi.ai">Tilawi</a>, running on your device, so your voice is not sent anywhere.</footer>
 <script type="module" src="main.js"></script>
 </body></html>

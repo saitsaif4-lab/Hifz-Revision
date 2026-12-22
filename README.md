@@ -1,6 +1,6 @@
 # Hifz revision
 
-A web app for revising the surahs you have memorised. It sets a few mushaf pages a day, plays Mishary Alafasy or Maher Al-Muaiqly, and listens to your recitation to mark missed or changed words. It does not judge tajweed or vowel marks.
+A web app for revising the surahs you have memorised, ayah by ayah. Choose any surah and ayahs, take the day's suggestions, or press Just recite and it finds your place. It plays Mishary Alafasy or Maher Al-Muaiqly as one continuous recitation, and listens to yours to mark missed or changed words. It does not judge tajweed or vowel marks.
 
 Progress is saved on the device only. Use Back up and Restore to move it.
 
