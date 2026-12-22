@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hifz revision</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Revise the surahs you know: a daily set of pages, Mishary Alafasy and Maher Al-Muaiqly recitation, and a listener that checks missed or changed words.">
+<meta name="theme-color" content="#1e3a9e" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1a2f80" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hifz">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="quran-font.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1226);--ink:light-dark(#14204a,#e9eefc);--soft:light-dark(#53608a,#a7b3d8);--line:light-dark(#d5dcf0,#2a3763);--lapis:light-dark(#1e3a9e,#1a2f80);--link:light-dark(#1e3a9e,#a9bdff);--wash:light-dark(#eef2ff,#141e3d);--turq:light-dark(#19a7a0,#2cc0b8);--coral:light-dark(#d83a4c,#ff7584);--strong:light-dark(#1e3a9e,#7f9cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Readex Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.2}h3{font-size:17px}
+.w{max-width:960px;margin:0 auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+button,select,input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;cursor:pointer}
+input,select{font-size:16px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+.go{background:var(--lapis);color:#fff;border-color:var(--lapis);font-weight:500}.s{color:var(--soft);font-size:14px}
+.q{font-family:'Amiri Quran Local','Amiri Quran',serif;direction:rtl;font-size:clamp(26px,5.4vw,34px);line-height:2.25;text-align:justify}
+.ar{font-family:'Amiri Quran Local','Amiri Quran',serif;font-size:22px;line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+section{padding-block:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--lapis);color:#fff}header .w{padding-block:calc(14px + env(safe-area-inset-top,0px)) 14px}
+header h1{font-size:18px;font-weight:700}nav{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px}nav a[aria-current]{background:#fff;color:#1e3a9e;font-weight:500}
+</style>
+<header><div class="w row sp"><h1>Hifz revision</h1><nav aria-label="Views"><a href="#today">Today</a><a href="#surahs">Surahs</a><a href="#slips">Slips</a></nav></div></header>
+<main>
+<style>
+.hero{background:var(--lapis);color:#fff;padding-block:8px 28px}.hero h2{font-size:clamp(32px,7vw,46px);line-height:1.08;margin-bottom:8px}.hero .s{color:#cdd8ff}
+.hg{display:grid;gap:24px}@media(min-width:680px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end}}
+#map{display:flex;flex-wrap:wrap;gap:3px}#map i{width:12px;height:16px;border-radius:2px;border:1px solid #7f95e0}#map .g1{background:#ff8b97;border-color:#ff8b97}#map .g2{background:#4fd6ce;border-color:#4fd6ce}#map .g3{background:#fff;border-color:#fff}#map .now{outline:2px solid #ffe27a;outline-offset:1px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:10px;color:#dfe6ff}.key b{display:inline-block;width:11px;height:14px;border-radius:2px;border:1px solid #7f95e0;margin-right:6px;vertical-align:-2px}
+#week{display:flex;gap:8px;margin-top:18px}#week span{width:36px;text-align:center;font-size:13px;color:#cdd8ff}#week b{display:block;height:36px;line-height:34px;border-radius:50%;border:1px solid #7f95e0;color:#fff;font-size:14px;font-weight:500}#week b.y{background:#4fd6ce;border-color:#4fd6ce;color:#0b1a4d}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.li.done h3{color:var(--soft)}.li .ar{color:var(--link)}
+#word{background:var(--wash)}#word blockquote{margin:0;font-size:20px;line-height:1.45;max-width:36em}
+.step{display:flex;align-items:center;gap:6px}.step output{min-width:5.2em;text-align:center;font-weight:500}.step button{width:44px;padding:0;font-size:20px}
+</style>
+<div id="v-today">
+ <div class="hero"><div class="w hg"><div><h2 id="hl">Loading your pages</h2><p id="hm"></p><div id="week"></div></div>
+ <div><div id="map" role="img" aria-label="Map of every page you have memorised"></div><div class="key"><span><b style="background:#fff"></b>Strong</span><span><b style="background:#4fd6ce"></b>Fair</span><span><b style="background:#ff8b97"></b>Weak</span><span><b></b>Not yet revised</span></div></div></div></div>
+ <section class="w"><div class="row sp" style="margin-bottom:12px"><h2>Today's revision</h2><button id="more">Add another page</button></div><div id="plan"></div></section>
+ <section id="word"><div class="w"><blockquote id="wq"></blockquote><p class="s" id="wr" style="margin-top:8px"></p></div></section>
+ <section class="w"><h2 style="margin-bottom:12px">Your pace</h2><div class="row"><div class="step"><button id="pm" aria-label="Fewer pages">−</button><output id="pc"></output><button id="pp" aria-label="More pages">+</button></div><p class="s" id="pn" style="flex:1 1 240px"></p></div><h2 style="margin:30px 0 12px">Your progress</h2><p class="s" id="sv" role="status"></p><div class="row" style="margin-top:12px"><button id="bk">Back up</button><button id="rs">Restore</button><input id="rf" type="file" accept="application/json,.json" hidden></div></section>
+</div>
+<style>
+#sl details{border-top:1px solid var(--line)}#sl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;align-items:center}#sl summary::-webkit-details-marker{display:none}
+.bar{display:flex;gap:2px;height:8px;grid-column:1/-1}.bar i{flex:1;border-radius:1px;background:var(--line)}.bar .g1{background:var(--coral)}.bar .g2{background:var(--turq)}.bar .g3{background:var(--strong)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:4px 0 18px}.pg a{border:1px solid var(--line);border-bottom:5px solid var(--line);border-radius:8px;padding:8px 10px;color:inherit;text-decoration:none;font-size:14px;line-height:1.35}.pg .g1{border-bottom-color:var(--coral)}.pg .g2{border-bottom-color:var(--turq)}.pg .g3{border-bottom-color:var(--strong)}
+#pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:2px 12px;padding:10px 0}#pick label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}#pick input{width:20px;height:20px;min-height:0;accent-color:#1e3a9e}
+</style>
+<div id="v-surahs" hidden><section class="w"><div class="row sp" style="margin-bottom:14px"><h2 id="st"></h2><input id="find" type="search" placeholder="Find a surah" aria-label="Find a surah"></div><div id="sl"></div>
+ <details id="edit" style="margin-top:28px"><summary class="btn" style="display:inline-block">Change which surahs I know</summary><p class="s" style="margin-top:12px">Tick a surah to add it to your revision, or untick it to leave it out.</p><div id="pick"></div></details></section></div>
+<div id="v-slips" hidden><section class="w"><h2>Words to fix</h2><p class="s" style="margin:6px 0 16px">Every word you missed or changed stays here until you recite it correctly or clear it.</p><div id="slips"></div></section></div>
+<style>
+#v-page{padding-bottom:150px}.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}.seg button{border:0;border-radius:0;padding:8px 4px}.seg [aria-pressed=true]{background:var(--lapis);color:#fff}
+#txt{padding:6px 0 10px}#txt .v{border-radius:8px}#txt .on{background:var(--wash);box-shadow:0 0 0 6px var(--wash)}
+.n{font:500 14px 'Readex Pro';display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;min-height:0;padding:0 5px;border-radius:15px;border:1px solid var(--turq);color:var(--ink);background:none;vertical-align:middle;margin-inline:4px;direction:ltr}
+.word{border-radius:5px}.hid .word:not(.show){color:transparent;background:linear-gradient(var(--line),var(--line)) center 58%/calc(100% - 4px) 30% no-repeat;user-select:none}
+.word.bad,.word.miss{color:var(--coral);text-decoration:underline 3px;text-underline-offset:14px}.word.maybe{text-decoration:underline dotted 3px var(--turq);text-underline-offset:14px}.word.hint{background:light-dark(#fff0b8,#4d431b)}.tap .word{cursor:pointer}
+#dock{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 max(12px,env(safe-area-inset-bottom,0px));z-index:5}
+.tri{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}.tri>*{padding-inline:8px;width:100%}@media(max-width:480px){.tri button{font-size:15px}}.rec{background:var(--coral)!important;border-color:var(--coral)!important}
+#lvl{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:8px}#lvl i{display:block;height:100%;width:0;background:var(--turq)}
+#res .row{gap:8px}#res{background:var(--wash);border-radius:14px;padding:18px;margin-bottom:16px}#res h2{margin-bottom:6px}
+.note{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+</style>
+<div id="v-page" hidden><section class="w" style="padding-top:18px">
+ <a href="#today" class="s" style="color:var(--link);display:inline-block;padding:8px 0">Back to today</a>
+ <div class="row sp" style="flex-wrap:nowrap"><div><h2 id="ph"></h2><p class="s" id="pi"></p></div><span class="ar" id="pa" lang="ar" dir="rtl" style="font-size:30px;flex:none"></span></div>
+ <div class="seg" id="modes"><button data-m="listen">Listen</button><button data-m="recite">Recite</button><button data-m="person">To a person</button></div>
+ <p class="note" id="mn"></p><div id="res" hidden aria-live="polite"></div>
+ <div id="bas" class="q" lang="ar" style="text-align:center"></div><div id="txt" class="q" lang="ar"></div>
+ <div class="row" id="pnav" style="margin-top:20px"></div></section>
+ <div id="dock"><div class="w">
+  <div id="d-listen"><div class="tri"><button class="go" id="play">Play</button><button id="hide">Hide text</button><button id="heard">Mark done</button></div><div class="tri" style="margin-top:8px"><select id="rec" aria-label="Reciter"><option value="mishary">Mishary</option><option value="maher">Maher</option></select><select id="rep" aria-label="Repeat each ayah"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 times</option><option value="5">5 times</option></select><select id="spd" aria-label="Speed"><option value="0.8">Slower</option><option value="1" selected>Normal</option><option value="1.25">Faster</option></select></div><p class="s" id="as" role="status"></p></div>
+  <div id="d-recite" hidden><div id="lvl"><i></i></div><div class="row"><button class="go" id="mic">Start reciting</button><button id="hint" disabled>Hint</button><button id="alt" hidden>Use browser listener</button><span class="s" id="ms" role="status" style="flex:1 1 180px"></span></div></div>
+  <div id="d-person" hidden><div class="row"><button class="go" id="fin">Finish</button><span class="s" id="fs">No mistakes marked</span></div></div>
+ </div></div></div>
+</main>
+<footer class="w s" style="padding-block:20px 40px">Quran text: Tanzil Project, Uthmani (Hafs), <a style="color:var(--link)" href="https://tanzil.net">tanzil.net</a>. Recitations: Mishary Rashid Alafasy and Maher Al-Muaiqly, from <a style="color:var(--link)" href="https://everyayah.com">everyayah.com</a>. Listener: <a style="color:var(--link)" href="https://tilawi.ai">Tilawi</a>, running on your device, so your voice is not sent anywhere.</footer>
+<script type="module" src="app.js"></script>
+</body></html>

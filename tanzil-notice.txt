@@ -1,0 +1,41 @@
+The text_uthmani field of quran.json is Tanzil Project Uthmani Quran text
+(riwayah Hafs), redistributed verbatim. It writes some marks differently
+from the current release (small meem iqlab/idgham marks, standalone hamza).
+Checked against Tanzil Uthmani Version 1.1 (downloaded 2026-09-23): the same
+in all 6,236 verses apart from those marks, except 7 verses that use a
+different spelling or word spacing (2:181, 8:6, 12:39, 12:41, 13:37, 17:7,
+21:88; e.g. "ba'dama" written as one word). The text_clean field is a plain-
+letter form of the same text, used only as a matching key.
+
+Source and updates: https://tanzil.net  (changes: http://tanzil.net/updates/)
+
+Tanzil's copyright notice, reproduced unchanged:
+
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Tanzil Quran Text (Uthmani, Version 1.1)
+#  Copyright (C) 2007-2026 Tanzil Project
+#  License: Creative Commons Attribution 3.0
+#
+#  This copy of the Quran text is carefully produced, highly 
+#  verified and continuously monitored by a group of specialists 
+#  at Tanzil Project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies 
+#    of this text, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This Quran text can be used in any website or application, 
+#    provided that its source (Tanzil Project) is clearly indicated, 
+#    and a link is made to tanzil.net to enable users to keep
+#    track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies 
+#    of the text, and shall be reproduced appropriately in all files 
+#    derived from or containing substantial portion of this text.
+#
+#  Please check updates at: http://tanzil.net/updates/
+#
+#====================================================================
