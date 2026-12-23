@@ -39,6 +39,7 @@ $('rf').onchange = async e => {
     if (!S.set.known.length) S.set.known = KNOWN;
     for (const [s, x] of Object.entries(o.ay || {})) if (Q[s - 1]) for (const [a, v] of Object.entries(x)) if (Q[s - 1].t[a - 1] && Array.isArray(v) && isDay(v[0])) put(+s, +a, v[0], v[1], num(v[2]));
     for (const [d, v] of Object.entries(o.cnt || {})) if (isDay(d)) S.cnt[d] = Math.max(S.cnt[d] || 0, num(v)); fromPages(o);
+    if (o.round && isDay(o.round.from) && num(o.round.n) >= (S.round?.n || 0) && (num(o.round.n) > (S.round?.n || 0) || o.round.from < S.round.from)) S.round = { from: o.round.from, n: Math.max(1, num(o.round.n)) };
     for (const [k, v] of Object.entries(o.miss || {})) if (/^\d+-\d+$/.test(k) && num(v.at) > (S.miss[k]?.at || 0)) S.miss[k] = { w: Object.fromEntries(Object.entries(v.w || {}).map(([i, n]) => [num(i), num(n)])), at: num(v.at) };
     local(); build(); makePlan(true); draw(true); note('Backup restored and combined with what was already here.');
   } catch { note('That file is not a Hifz revision backup.'); }
@@ -78,6 +79,23 @@ function makePlan(force) {
 const left = g => { let n = 0; for (let a = g.a; a <= g.b; a++) if (!now(g.s, a)) n++; return n; };
 const firstLeft = g => { for (let a = g.a; a <= g.b; a++) if (!now(g.s, a)) return a; return g.a; };
 
+/* ---------- How far along: all measured by length, so a long ayah counts for more than a short one ---------- */
+// A round is one pass through everything he knows. It ends when every ayah has been revised since it began.
+const pct = (n, of) => of <= 0 ? 0 : n >= of - 1e-6 ? 100 : n <= 0 ? 0 : Math.min(99, Math.max(1, Math.floor(100 * n / of)));
+const inRound = (s, a) => last(s, a) >= S.round.from;
+function rounds() {
+  if (!S.round) { const d = mine.map(x => last(x.s, x.a)).filter(Boolean).sort()[0]; S.round = { from: d || day(), n: 1 }; }
+  if (S.round.done && S.round.done < day()) S.round = { from: day(), n: S.round.n + 1 };
+  if (mine.every(x => inRound(x.s, x.a))) S.round.done ||= day(); else delete S.round.done; local();
+}
+function progress() {
+  rounds(); let all = 0, today = 0; Q.forEach(q => q.t.forEach((t, i) => { const w = letters(t) / PAGE; all += w; if (now(q.s, i + 1)) today += w; })); // anything revised counts towards the day, suggested or not
+  const T = sum(mine), done = sum(mine.filter(x => inRound(x.s, x.a))), open = S.plan.r.some(left), met = !open || today >= S.set.pace - .1; let need = S.set.pace - .1 - today, n = 0;
+  if (!met) for (const g of S.plan.r) for (let a = g.a; a <= g.b && need > 0; a++) if (!now(g.s, a)) { n++; need -= letters(Q[g.s - 1].t[a - 1]) / PAGE; }
+  return { met, open, n, day: met ? 100 : pct(today, S.set.pace), round: pct(done, T), togo: Math.ceil((T - done) / S.set.pace), quran: pct(T, all) };
+}
+const meter = (id, v, t) => { $(id).style.width = v + '%'; $(id).parentElement.setAttribute('aria-valuenow', v); $(id + 't').textContent = v + '%'; $(id + 'n').textContent = t; };
+
 /* ---------- Already revised: one tap, with an undo ---------- */
 let undo = null, tt = 0;
 function already(s, a, b, g) {
@@ -112,8 +130,11 @@ function cheer(n) {
 
 /* ---------- Today ---------- */
 function today() {
-  const plan = S.plan.r, n = plan.reduce((t, g) => t + left(g), 0), open = plan.filter(left);
-  $('hl').textContent = n ? some(n) + (open.length < plan.length || plan.some(g => left(g) < g.b - g.a + 1) ? ' left today' : ' for today') : 'Today is done'; $('hm').textContent = cheer(n);
+  const plan = S.plan.r, open = plan.filter(left), z = progress(), n = z.n;
+  $('hl').textContent = n ? some(n) + (z.day ? ' left today' : ' for today') : "Today's target is done"; $('hm').textContent = z.met && z.open ? 'Alhamdulillah, that is a full day. Anything more below is extra.' : cheer(n);
+  meter('m1', z.day, z.met ? 'Complete' : z.day ? 'Every ayah you revise counts' : 'Ready when you are');
+  meter('m2', z.round, S.round.done ? `Round ${S.round.n} complete, MashaAllah. A new one begins tomorrow.` : `Round ${S.round.n}. About ${some(z.togo, 'day')} to go at your pace`);
+  meter('m3', z.quran, z.quran === 100 ? 'All 114 surahs, MashaAllah' : `${S.set.known.length} of 114 surahs. Add new ones under Surahs`);
   const inP = new Set(open.flatMap(g => Array.from({ length: g.b - g.a + 1 }, (_, i) => g.s + ':' + (g.a + i)))), tot = [0, 0, 0, 0]; mine.forEach(x => tot[gr(x.s, x.a)]++);
   $('map').innerHTML = cells.map(c => { const d = c.l.filter(x => gr(x.s, x.a)), g = d.length ? Math.round(d.reduce((t, x) => t + gr(x.s, x.a), 0) / d.length) : 0; return `<i class="${c.l.some(x => inP.has(x.s + ':' + x.a) && !now(x.s, x.a)) ? 'now' : ''}">${g ? `<u class="g${g}" style="height:${Math.max(15, Math.round(100 * d.length / c.l.length))}%"></u>` : ''}</i>`; }).join('');
   $('map').setAttribute('aria-label', `Map of your surahs, one box to a page: ${tot[3]} ayahs strong, ${tot[2]} fair, ${tot[1]} weak, ${tot[0]} not yet revised. Today's suggestions are outlined.`);
@@ -147,11 +168,12 @@ $('jr').onclick = () => { location.hash = '#free'; draw(); $('mic').onclick(); }
 
 /* ---------- Surahs and slips ---------- */
 function surahs() {
+  rounds();
   const f = $('find').value.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, ''), op = new Set([...document.querySelectorAll('#sl details[open]')].map(d => d.dataset.s));
-  const K = Q.filter(r => S.set.known.includes(r.s)); $('st').textContent = some(K.length, 'surah') + ', ' + some(mine.length).replace(/(\d)(\d{3})\b/, '$1,$2');
+  const K = Q.filter(r => S.set.known.includes(r.s)); $('st').textContent = some(K.length, 'surah') + ', ' + pct(sum(mine.filter(x => inRound(x.s, x.a))), sum(mine)) + '% revised this round';
   $('sl').innerHTML = K.filter(r => !f || (r.n.toLowerCase().replace(/[^a-z]/g, '') + r.ar + r.s).includes(f)).map(r => {
-    const d = r.t.map((_, i) => last(r.s, i + 1)).filter(Boolean).sort();
-    return `<details data-s="${r.s}" ${op.has(String(r.s)) ? 'open' : ''}><summary><div><h3>${r.s}. ${esc(r.n)}</h3><p class="s">${d.length ? `${d.length} of ${r.t.length} ayahs revised, last ${said(d.at(-1))}` : some(r.t.length) + ', not yet revised here'}</p></div><span class="ar" lang="ar">${r.ar}</span><div class="bar">${cells.filter(c => c.s === r.s).map(c => { const l = c.l.filter(x => gr(x.s, x.a)); return `<i><u class="g${l.length ? Math.round(l.reduce((t, x) => t + gr(x.s, x.a), 0) / l.length) : 0}" style="width:${100 * l.length / c.l.length}%"></u></i>`; }).join('')}</div></summary><div class="in"></div></details>`; }).join('') || '<p class="s">No surah matches that.</p>';
+    const d = r.t.map((_, i) => last(r.s, i + 1)).filter(Boolean).sort(), l = mine.filter(x => x.s === r.s), v = l.filter(x => inRound(x.s, x.a)), k = pct(sum(v), sum(l));
+    return `<details data-s="${r.s}" ${op.has(String(r.s)) ? 'open' : ''}><summary><div><h3>${r.s}. ${esc(r.n)}</h3><p class="s">${d.length ? `${v.length} of ${r.t.length} ayahs this round, last ${said(d.at(-1))}` : some(r.t.length) + ', not yet revised here'}</p></div><div class="row" style="gap:12px;flex-wrap:nowrap"><span class="ar" lang="ar">${r.ar}</span><b class="pc">${k}%</b></div><div class="bar">${cells.filter(c => c.s === r.s).map(c => { const l = c.l.filter(x => gr(x.s, x.a)); return `<i><u class="g${l.length ? Math.round(l.reduce((t, x) => t + gr(x.s, x.a), 0) / l.length) : 0}" style="width:${100 * l.length / c.l.length}%"></u></i>`; }).join('')}</div></summary><div class="in"></div></details>`; }).join('') || '<p class="s">No surah matches that.</p>';
   document.querySelectorAll('#sl details[open]').forEach(fill);
   if (!$('pick').children.length) $('pick').innerHTML = Q.map(r => `<label><input type="checkbox" id="k${r.s}" value="${r.s}" ${S.set.known.includes(r.s) ? 'checked' : ''}>${r.s}. ${esc(r.n)}</label>`).join('');
 }
